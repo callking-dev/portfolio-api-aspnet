@@ -1,0 +1,29 @@
+name: CI ASP.NET Core
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compilar ASP.NET Core
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restaurar dependencias
+        run: dotnet restore portfolio-api-aspnet.csproj
+
+      - name: Compilar
+        run: dotnet build portfolio-api-aspnet.csproj --configuration Release --no-restore
