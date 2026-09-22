@@ -7,11 +7,12 @@ namespace portfolio_api_aspnet.Controllers;
 [Route("api/v1/products")]
 public sealed class ProductsController : ControllerBase
 {
+    // Datos de ejemplo en memoria para practicar el contrato de productos.
     private static readonly List<Product> Products =
     [
-        new(1, "Mechanical keyboard", "Accessories", 129.00m, 18),
-        new(2, "USB-C dock", "Accessories", 89.50m, 7),
-        new(3, "27 inch monitor", "Displays", 319.00m, 12)
+        new(1, "Teclado mecánico", "Accesorios", 129.00m, 18),
+        new(2, "Base USB-C", "Accesorios", 89.50m, 7),
+        new(3, "Monitor de 27 pulgadas", "Pantallas", 319.00m, 12)
     ];
 
     [HttpGet]
@@ -28,7 +29,7 @@ public sealed class ProductsController : ControllerBase
     public ActionResult<Product> Get(int id)
     {
         var product = Products.FirstOrDefault(item => item.Id == id);
-        return product is null ? NotFound(new { message = "Product not found" }) : Ok(product);
+        return product is null ? NotFound(new { message = "Producto no encontrado" }) : Ok(product);
     }
 
     [HttpPost]
@@ -36,7 +37,7 @@ public sealed class ProductsController : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(request.Name) || request.Price < 0 || request.Stock < 0)
         {
-            return BadRequest(new { message = "Name is required and price/stock cannot be negative" });
+            return BadRequest(new { message = "El nombre es obligatorio y el precio y el stock no pueden ser negativos" });
         }
 
         var product = new Product(
@@ -56,12 +57,12 @@ public sealed class ProductsController : ControllerBase
         var index = Products.FindIndex(item => item.Id == id);
         if (index < 0)
         {
-            return NotFound(new { message = "Product not found" });
+            return NotFound(new { message = "Producto no encontrado" });
         }
 
         if (string.IsNullOrWhiteSpace(request.Name) || request.Price < 0 || request.Stock < 0)
         {
-            return BadRequest(new { message = "Name is required and price/stock cannot be negative" });
+            return BadRequest(new { message = "El nombre es obligatorio y el precio y el stock no pueden ser negativos" });
         }
 
         var product = new Product(id, request.Name.Trim(), request.Category.Trim(), request.Price, request.Stock);
@@ -73,6 +74,6 @@ public sealed class ProductsController : ControllerBase
     public IActionResult Delete(int id)
     {
         var removed = Products.RemoveAll(product => product.Id == id);
-        return removed == 0 ? NotFound(new { message = "Product not found" }) : NoContent();
+        return removed == 0 ? NotFound(new { message = "Producto no encontrado" }) : NoContent();
     }
 }

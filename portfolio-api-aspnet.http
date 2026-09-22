@@ -1,6 +1,24 @@
 @portfolio_api_aspnet_HostAddress = http://localhost:5295
 
-GET {{portfolio_api_aspnet_HostAddress}}/weatherforecast/
+### Listar productos
+GET {{portfolio_api_aspnet_HostAddress}}/api/v1/products
 Accept: application/json
 
 ###
+
+### Consultar un producto
+GET {{portfolio_api_aspnet_HostAddress}}/api/v1/products/1
+Accept: application/json
+
+###
+
+### Crear un producto
+POST {{portfolio_api_aspnet_HostAddress}}/api/v1/products
+Content-Type: application/json
+
+{
+	"name": "Soporte para portátil",
+	"category": "Accesorios",
+	"price": 49.90,
+	"stock": 20
+}
